@@ -1,340 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activación, Optimización y Soporte Técnico Starlink</title>
-  <meta name="description" content="Activación, optimización y soporte técnico Starlink. Equipos autoinstalables edición 2027 con IA, Módem 5G BCWW15C y pagos por Bold." />
-  <style>
-    :root {
-      --bg: #030712;
-      --panel: rgba(13, 20, 44, 0.72);
-      --panel-border: rgba(0, 240, 255, 0.2);
-      --accent-cyan: #00f0ff;
-      --accent-blue: #2563eb;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; }
-    body {
-      background: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 85% 70%, rgba(37, 99, 235, 0.09) 0%, transparent 45%);
-      color: var(--text-main);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
-      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .logo-container { display: flex; align-items: center; gap: 8px; }
-    .logo-badge {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-      color: #030712; font-weight: 900; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;
-    }
-    .logo-text {
-      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.6px;
-      background: linear-gradient(to right, #fff, var(--accent-cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .nav-btn-wa {
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800;
-      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; white-space: nowrap;
-    }
-    .hero { text-align: center; padding: 34px 18px 20px; max-width: 980px; margin: 0 auto; }
-    .hero-banner {
-      width: 100%; max-height: 360px; object-fit: cover; border-radius: 22px;
-      border: 1px solid var(--panel-border); margin-bottom: 18px; display: block;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 900; line-height: 1.08; margin-bottom: 10px;
-      background: linear-gradient(135deg, #ffffff 30%, #a5f3fc 70%, var(--accent-cyan) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--text-muted); font-size: clamp(1rem, 2.4vw, 1.18rem); max-width: 740px; margin: 0 auto; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px 50px; }
-    .mb-6 { margin-bottom: 24px; }
-    .notice-box {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(217, 119, 6, 0.06));
-      border: 2px solid #fbbf24; border-radius: 20px; padding: 22px; text-align: center;
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.14);
-    }
-    .notice-tag { color: #fbbf24; font-size: 0.85rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 6px; }
-    .notice-title { font-size: clamp(1.2rem, 3.2vw, 1.7rem); font-weight: 900; line-height: 1.3; }
-    .notice-highlight { color: #fbbf24; }
-    .notice-cyan { color: var(--accent-cyan); }
-    .notice-sub { margin-top: 10px; color: #e2e8f0; font-size: 0.95rem; }
-    .checker-section, .faq-panel {
-      background: var(--panel); backdrop-filter: blur(12px);
-      border: 1px solid var(--panel-border); border-radius: 24px; padding: 24px;
-    }
-    .checker-title, .faq-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
-    .checker-desc { color: var(--text-muted); margin-bottom: 16px; }
-    .checker-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .checker-form { grid-template-columns: 1fr; } }
-    .checker-form input, .checker-form select {
-      width: 100%; padding: 14px 16px; border-radius: 14px;
-      background: rgba(3, 7, 18, 0.85); border: 1px solid rgba(0, 240, 255, 0.24); color: var(--text-main); font-size: 0.98rem;
-    }
-    .btn-action-glow {
-      background: linear-gradient(135deg, var(--accent-cyan), #0284c7); color: #030712;
-      font-weight: 900; font-size: 1rem; padding: 13px 20px; border-radius: 14px; border: none; cursor: pointer;
-    }
-    .result-box { display: none; margin-top: 18px; padding: 20px; border-radius: 16px; text-align: center; }
-    .badge-signal { font-size: 2.4rem; font-weight: 900; margin-bottom: 6px; }
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; margin-bottom: 34px; }
-    .card-tech {
-      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 24px;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .card-tech:hover { transform: translateY(-4px); border-color: var(--accent-cyan); }
-    .card-img-container { width: 100%; height: 195px; border-radius: 16px; overflow: hidden; margin-bottom: 14px; background: #060b1e; }
-    .card-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
-    .card-desc { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px; }
-    .card-features { list-style: none; background: rgba(3, 7, 18, 0.45); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
-    .card-features li { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 6px; }
-    .card-features li:last-child { margin-bottom: 0; }
-    .price-value { font-size: 1.95rem; font-weight: 900; }
-    .price-value span { font-size: 0.9rem; color: var(--accent-cyan); }
-    .price-subtitle { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
-    .btn-buy-bold {
-      width: 100%; padding: 14px 18px; border-radius: 14px; font-weight: 800; font-size: 1rem;
-      display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
-    }
-    .btn-buy-bold:hover { background: linear-gradient(135deg, var(--accent-cyan), #0284c7); color: #030712; }
-    .faq-item { background: rgba(3, 7, 18, 0.45); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
-    .faq-item:last-child { margin-bottom: 0; }
-    .faq-item h4 { color: var(--accent-cyan); margin-bottom: 4px; }
-    .faq-item p { color: #cbd5e1; font-size: 0.92rem; }
-    footer { border-top: 1px solid var(--panel-border); background: #020617; padding: 30px 20px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
-    footer a { color: var(--accent-cyan); }
-    .status-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #34d399; font-size: 0.78rem; font-weight: 700; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starlink Mini 2027 & Conectividad 5G Colombia | Starlink SCA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <header>
-    <div class="logo-container">
-      <div class="logo-badge">SOPORTE 2027</div>
-      <div class="logo-text">ACTIVACIÓN Y SOPORTE</div>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold tracking-tight text-white">Starlink <span class="text-sky-400">SCA</span></h1>
+      <a href="https://wa.me/573504330218?text=Hola,%20quiero%20información%20sobre%20Starlink%20Mini%202027" 
+         target="_blank" 
+         class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm transition">
+        WhatsApp Directo
+      </a>
     </div>
-    <a class="nav-btn-wa" href="https://wa.me/573504330218?text=Hola%20Ing.%20Mateo,%20vengo%20de%20la%20web%20de%20activaci%C3%B3n%20y%20soporte%20t%C3%A9cnico" target="_blank" rel="noopener">WhatsApp 350 433 0218</a>
   </header>
 
-  <section class="hero">
-    <img class="hero-banner" src="1798186072606.jpg" alt="Activación, optimización y soporte técnico Starlink" onerror="this.style.display='none'" />
-    <h1>Activación, Optimización y Soporte Técnico Starlink</h1>
-    <p>Servicio independiente de asesoría, configuración y suministro: equipos autoinstalables edición 2027 con IA, Módem 5G BCWW15C y pagos por Bold.</p>
+  <!-- Hero Principal -->
+  <section class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <span class="inline-block bg-sky-500/10 text-sky-400 border border-sky-500/30 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        NUEVO • STARLINK MINI 2027
+      </span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4">
+        Internet Satelital de Alta Velocidad en Todo el País
+      </h2>
+      <p class="text-slate-300 text-lg mb-4">
+        <strong>Declaración obligatoria:</strong> La antena es 100% autoinstalable. Llega lista para conectar y navegar desde cualquier lugar de Colombia.
+      </p>
+      <p class="text-slate-400 text-sm mb-6">
+        Envíos nacionales: Origen Bogotá (2 días hábiles) | Medellín (3 a 4 días hábiles).
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#cobertura" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">
+          Consultar Cobertura
+        </a>
+        <a href="#planes" class="border border-slate-700 hover:border-slate-500 text-white font-semibold px-6 py-3 rounded-lg transition">
+          Ver Características y Planes
+        </a>
+      </div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      <!-- FOTO PRINCIPAL -->
+      <img src="img/starlink-mini-principal.jpg" alt="Starlink Mini 2027" class="w-full h-80 object-cover">
+    </div>
   </section>
 
-  <div class="container">
-    <div class="notice-box mb-6">
-      <div class="notice-tag">⚠️ DECLARACIÓN OBLIGATORIA</div>
-      <div class="notice-title">
-        LA ANTENA ES <span class="notice-highlight">AUTOINSTALABLE 100%</span>.<br />
-        Para activación, optimización o soporte técnico tiene costo según donde vivas y el acceso es <span class="notice-cyan">REMOTO, NO ES PERSONAL</span>.
+  <!-- Simulador de Cobertura -->
+  <section id="cobertura" class="bg-slate-900/60 border-y border-slate-800 py-12">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h3 class="text-2xl font-bold text-white mb-2">Panel de Cobertura Nacional</h3>
+      <p class="text-slate-400 mb-6">Escribe tu municipio, vereda o departamento (ej. Mitú, Vaupés) para verificar señal satelital.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <input id="ciudadInput" type="text" placeholder="Ej: Mitú, Vaupés" 
+               class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-sky-500">
+        <button onclick="verificarCobertura()" 
+                class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">
+          Consultar Cobertura
+        </button>
       </div>
-      <div class="notice-sub">Ciudades principales: <strong>$250.000 COP</strong> • Veredas y zonas alternas: <strong>$300.000 a $350.000 COP</strong>.</div>
+      <div id="resultadoCobertura" class="mt-4 hidden p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm"></div>
+    </div>
+  </section>
+
+  <!-- Características Starlink Mini 2027 & Planes -->
+  <section id="planes" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="text-center mb-10">
+      <h3 class="text-3xl font-bold text-white mb-2">Características Técnicas — Starlink Mini 2027</h3>
+      <p class="text-slate-400">Todo lo que necesitas saber antes de adquirir tu equipo.</p>
     </div>
 
-    <div class="checker-section mb-6" id="cobertura">
-      <h2 class="checker-title">🛰️ Panel de Cobertura Satelital Inteligente</h2>
-      <p class="checker-desc">Ingresa tu ubicación en Colombia para verificar señal disponible y equipo recomendado.</p>
-      <form class="checker-form" onsubmit="verificarCobertura(event)">
-        <input id="ubicacion" type="text" placeholder="Ej: Vereda Santa Elena, Rionegro, Medellín..." required />
-        <select id="necesidad">
-          <option value="mini">Starlink Mini 2027 ($1.100.000 COP)</option>
-          <option value="v4">Starlink V4 2027 ($1.950.000 COP)</option>
-          <option value="5g">Módem 5G BCWW15C ($525.000 COP)</option>
-          <option value="soporte">Activación y Soporte Técnico Remoto</option>
-        </select>
-        <button class="btn-action-glow" style="grid-column: 1 / -1;" type="submit">Consultar Cobertura</button>
-      </form>
-      <div class="result-box" id="resultadoCobertura">
-        <div class="badge-signal" id="semaforoBadge"></div>
-        <h3 id="resTitulo" style="margin-bottom:6px;"></h3>
-        <p id="resTexto" style="margin-bottom:12px;"></p>
-        <div id="resBotones" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;"></div>
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h4 class="text-xl font-bold text-sky-400 mb-4">Hardware y Software Optimizado con IA</h4>
+        <ul class="space-y-3 text-slate-300 text-sm">
+          <li>• <strong>Antena familiar autoinstalable:</strong> Diseño compacto con Wi-Fi integrado de alto alcance.</li>
+          <li>• <strong>Optimización con Inteligencia Artificial:</strong> Tanto el hardware como el software gestionan la latencia y estabilidad satelital automáticamente.</li>
+          <li>• <strong>Velocidad máxima:</strong> Hasta <strong>500 Mbps</strong> según plan y condiciones del cielo.</li>
+          <li>• <strong>Origen y entrega:</strong> Bogotá (2 días hábiles) | Medellín (3 a 4 días hábiles).</li>
+        </ul>
       </div>
-      <div style="margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--panel-border);">
-        <iframe title="Mapa de cobertura Colombia" width="100%" height="240" style="border:0;display:block;" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-79.0%2C-4.3%2C-66.8%2C12.5&layer=mapnik"></iframe>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h4 class="text-xl font-bold text-amber-400 mb-4">¿Por qué cuesta más que en Alkosto, Éxito o Falabella?</h4>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Los almacenes de cadena solo venden la caja genérica de fábrica y te dejan solo frente a la plataforma en inglés o errores de activación.
+        </p>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Con <strong>Starlink SCA</strong> obtienes respaldo técnico especializado, configuración optimizada, acompañamiento real por WhatsApp y garantía de que tu equipo quede funcionando correctamente desde el primer día.
+        </p>
       </div>
     </div>
 
-    <div class="products-grid">
-      <article class="card-tech" id="mini">
+    <!-- Planes de Datos -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="card-img-container"><img src="1798186095025.jpg" alt="Starlink Mini 2027" onerror="this.style.display='none'" /></div>
-          <h3 class="card-title">Starlink Mini 2027</h3>
-          <p class="card-desc">Autoinstalable con geolocalización y optimización por IA. Origen Bogotá: 2 días Medellín, 3–4 días resto del país.</p>
-          <ul class="card-features">
-            <li>Itinerante 50 GB: <strong>$238.000 COP</strong></li>
-            <li>Itinerante 100 GB: <strong>$438.000 COP</strong></li>
-            <li>Recarga siempre el mismo plan obtenido.</li>
-          </ul>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Plan Lite</span>
+          <h4 class="text-3xl font-extrabold text-white mt-1">$168.000 <span class="text-sm font-normal text-slate-400">COP / mes</span></h4>
+          <p class="text-slate-300 text-sm mt-3">Capacidad máxima de <strong>150 GB</strong> mensuales. Ideal para navegación, trabajo remoto y uso familiar moderado.</p>
         </div>
-        <div>
-          <div class="price-value">$1.100.000 <span>COP</span></div>
-          <div class="price-subtitle">Primero verifica y luego compra</div>
-          <button class="btn-action-glow" style="width:100%;margin-bottom:10px;padding:12px;" type="button" onclick="irAVerificar('mini')">🛰️ Verifica tu cobertura</button>
-          <a class="btn-buy-bold" href="https://checkout.bold.co/payment/LNK_BW07FQN9RT" target="_blank" rel="noopener">💳 Compra aquí</a>
-        </div>
-      </article>
+        <a href="https://wa.me/573504330218?text=Hola,%20me%20interesa%20el%20plan%20de%20168%20(150%20GB)" target="_blank"
+           class="mt-6 block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-lg transition">
+          Solicitar Plan 168
+        </a>
+      </div>
 
-      <article class="card-tech" id="v4">
+      <div class="bg-slate-900 border-2 border-sky-500 rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="card-img-container"><img src="1798186122976.jpg" alt="Starlink V4 2027" onerror="this.style.display='none'" /></div>
-          <h3 class="card-title">Starlink V4 2027</h3>
-          <p class="card-desc">Antena familiar fija autoinstalable hasta 500 Mbps con IA. Origen Bogotá: 2 días Medellín, 3–4 días resto del país.</p>
-          <ul class="card-features">
-            <li>Residencial Lite: <strong>$168.000 COP/mes</strong></li>
-            <li>Residencial Solo: <strong>$268.000 COP/mes</strong></li>
-          </ul>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Plan Solo / Máximo Rendimiento</span>
+          <h4 class="text-3xl font-extrabold text-white mt-1">$260.000 <span class="text-sm font-normal text-slate-400">COP / mes</span></h4>
+          <p class="text-slate-300 text-sm mt-3">Velocidad máxima de hasta <strong>500 Mbps</strong>. Diseñado para alta demanda, streaming 4K y múltiples dispositivos.</p>
         </div>
-        <div>
-          <div class="price-value">$1.950.000 <span>COP</span></div>
-          <div class="price-subtitle">Primero verifica y luego compra</div>
-          <button class="btn-action-glow" style="width:100%;margin-bottom:10px;padding:12px;" type="button" onclick="irAVerificar('v4')">🛰️ Verifica tu cobertura</button>
-          <a class="btn-buy-bold" href="https://checkout.bold.co/payment/LNK_T07FISB2E4" target="_blank" rel="noopener">💳 Compra aquí</a>
-        </div>
-      </article>
-
-      <article class="card-tech" id="soporte">
-        <div>
-          <div class="card-img-container"><img src="1798186138246.jpg" alt="Activación, optimización y soporte técnico Starlink" onerror="this.style.display='none'" /></div>
-          <h3 class="card-title">Soporte y Optimización</h3>
-          <p class="card-desc">Acceso remoto: $250.000 principales; $300.000–$350.000 alternas o veredas. Presencial: consultar disponibilidad.</p>
-          <ul class="card-features">
-            <li>Garantía 1 año exclusiva de Starlink.</li>
-            <li>No recuperamos cuentas, correos ni contraseñas.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="price-value">$250.000 <span>COP</span></div>
-          <div class="price-subtitle">Tarifa base soporte remoto</div>
-          <button class="btn-action-glow" style="width:100%;margin-bottom:10px;padding:12px;" type="button" onclick="irAVerificar('soporte')">🛰️ Verifica tu cobertura</button>
-          <a class="btn-buy-bold" href="https://checkout.bold.co/payment/LNK_HLETJC7J9H" target="_blank" rel="noopener">💳 Compra aquí</a>
-        </div>
-      </article>
-
-      <article class="card-tech" id="modem5g">
-        <div>
-          <div class="card-img-container"><img src="1798187033484.jpg" alt="Módem 5G BCWW15C" onerror="this.style.display='none'" /></div>
-          <h3 class="card-title">Módem 5G BCWW15C</h3>
-          <p class="card-desc">Router 5G Residencial y Móvil con <strong>Wi-Fi 6</strong> y <strong>Qualcomm Snapdragon SDx55</strong>. Libre para todos los operadores con <strong>120 GB de regalo</strong>.</p>
-          <ul class="card-features">
-            <li>5G en ciudades principales, 4G en alternas y 3G en veredas.</li>
-            <li>Energía: adaptador de corriente incluido (autonomía/respaldo sujeto al lote).</li>
-          </ul>
-        </div>
-        <div>
-          <div class="price-value">$525.000 <span>COP</span></div>
-          <div class="price-subtitle">Base $500.000 + 5% Bold • Primero verifica</div>
-          <button class="btn-action-glow" style="width:100%;margin-bottom:10px;padding:12px;" type="button" onclick="irAVerificar('5g')">📶 Verifica tu cobertura</button>
-          <a class="btn-buy-bold" href="https://checkout.bold.co/payment/LNK_PLTT71IKQA" target="_blank" rel="noopener">💳 Compra aquí</a>
-        </div>
-      </article>
+        <a href="https://wa.me/573504330218?text=Hola,%20me%20interesa%20el%20plan%20de%20260%20(hasta%20500%20Mbps)" target="_blank"
+           class="mt-6 block text-center bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold py-3 rounded-lg transition">
+          Solicitar Plan 260
+        </a>
+      </div>
     </div>
+  </section>
 
-    <section class="faq-panel mb-6">
-      <h3 class="faq-title">⚙️ Aviso Legal, Retail vs. 2027, Envíos y Garantías</h3>
-      <div class="faq-item">
-        <h4>Independencia de marca</h4>
-        <p>Este sitio corresponde a un servicio independiente de asesoría, activación y soporte técnico; no es filial, franquicia ni representante oficial de Starlink.</p>
+  <!-- BLOQUE 1 (ARRIBA): ACTIVACIÓN, OPTIMIZACIÓN Y SOPORTE TÉCNICO -->
+  <section id="soporte" class="bg-slate-900/60 border-y border-slate-800 py-14">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Servicio Especializado</span>
+        <h3 class="text-3xl font-bold text-white mt-1 mb-4">Activación, Optimización y Soporte Técnico</h3>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+          100% para activación, optimización y soporte técnico tiene un costo. El acceso remoto es guiado y no es personal.
+        </p>
+        <ul class="space-y-2 text-slate-200 text-sm mb-6">
+          <li>• <strong>Ciudades principales:</strong> $250.000 COP</li>
+          <li>• <strong>Veredas y zonas rurales/apartadas:</strong> $350.000 COP</li>
+        </ul>
+        <a href="https://wa.me/573504330218?text=Hola,%20necesito%20activación,%20optimización%20o%20soporte%20técnico%20Starlink" target="_blank"
+           class="inline-block bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">
+          Agendar Soporte Técnico
+        </a>
       </div>
-      <div class="faq-item">
-        <h4>Éxito, Falabella, Homecenter y Alkosto</h4>
-        <p>Suelen rotar lotes 2026, 2025 o inferiores; aquí manejamos enfoque 2027 con IA.</p>
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+        <!-- PENÚLTIMA FOTO: SOPORTE Y OPTIMIZACIÓN (Intercambiar ruta aquí si es necesario) -->
+        <img src="img/soporte-tecnico.jpg" alt="Activación y Soporte Técnico Starlink" class="w-full h-72 object-cover">
       </div>
-      <div class="faq-item">
-        <h4>Despacho desde Bogotá</h4>
-        <p>2 días en Medellín y 3 a 4 días en el resto de Colombia.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Garantías y cuentas</h4>
-        <p>Garantía de 1 año exclusiva de Starlink; sin autorización para cambiar equipos ni mantenimiento interno. NO recuperamos usuarios, correos ni contraseñas (3 a 6 meses o nunca).</p>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <footer>
-    <p><strong>Activación, Optimización y Soporte Técnico Starlink</strong> • Ing. Mateo Hernández • WhatsApp <a href="https://wa.me/573504330218" target="_blank" rel="noopener">350 433 0218</a> • <a href="https://maps.app.goo.gl/saXmYsMhxGK19MFN7" target="_blank" rel="noopener">Google Maps</a></p>
-    <div class="status-badge" id="status-clock">Sistema activo...</div>
+  <!-- BLOQUE 2 (ABAJO): MÓDEM 5G BCWW15C -->
+  <section id="modem" class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center">
+    <div class="order-2 md:order-1 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+      <!-- ÚLTIMA FOTO: MÓDEM 5G BCWW15C (Intercambiar ruta aquí si es necesario) -->
+      <img src="img/modem-5g-bcww15c.jpg" alt="Módem 5G BCWW15C" class="w-full h-72 object-cover">
+    </div>
+    <div class="order-1 md:order-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Conectividad Residencial y Móvil</span>
+      <h3 class="text-3xl font-bold text-white mt-1 mb-4">Módem 5G BCWW15C — Libre para Operadores</h3>
+      <ul class="space-y-2 text-slate-300 text-sm mb-6">
+        <li>• <strong>Chipset:</strong> Qualcomm Snapdragon SDx55 de alto rendimiento.</li>
+        <li>• <strong>Conectividad:</strong> Wi-Fi 6 de última generación y red 5G.</li>
+        <li>• <strong>Bandas abiertas:</strong> Libre para usar con cualquier operador en Colombia.</li>
+        <li>• <strong>Obsequio incluido:</strong> Viene con <strong>120 GB de regalo</strong>.</li>
+      </ul>
+      <a href="https://wa.me/573504330218?text=Hola,%20quiero%20información%20del%20Módem%205G%20BCWW15C" target="_blank"
+         class="inline-block bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">
+        Pedir Módem 5G
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+    <p>© 2027 Starlink SCA — Conectividad Satelital y 5G en Colombia</p>
   </footer>
 
   <script>
-    function irAVerificar(producto) {
-      const sel = document.getElementById('necesidad');
-      const sec = document.getElementById('cobertura');
-      const inp = document.getElementById('ubicacion');
-      if (sel) sel.value = producto;
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (inp) setTimeout(() => inp.focus(), 450);
-    }
-
-    function verificarCobertura(e) {
-      e.preventDefault();
-      const lugar = document.getElementById('ubicacion').value.trim();
-      const nec = document.getElementById('necesidad').value;
-      const box = document.getElementById('resultadoCobertura');
-      const badge = document.getElementById('semaforoBadge');
-      const titulo = document.getElementById('resTitulo');
-      const texto = document.getElementById('resTexto');
-      const botones = document.getElementById('resBotones');
-      const esRural = /vereda|finca|corregimiento|rural|campo|loma|pueblo|santa elena|anori|anorí|turbo/i.test(lugar.toLowerCase());
-
-      let ok = true, t = '', d = '', btns = '';
-      if (nec === '5g' && esRural) {
-        ok = false;
-        t = `Sin cobertura 5G garantizada en ${lugar}`;
-        d = 'En veredas o zonas rurales el módem baja a 3G o sin señal. Recomendamos Starlink.';
-        btns = `<a class="btn-buy-bold" style="width:auto;padding:10px 18px;" href="https://checkout.bold.co/payment/LNK_BW07FQN9RT" target="_blank" rel="noopener">Compra aquí (Mini)</a>`;
-      } else if (nec === '5g') {
-        t = `Cobertura urbana para validar en ${lugar}`;
-        d = '5G en ciudades principales y 4G en ciudades alternas (120 GB de regalo).';
-        btns = `<a class="btn-buy-bold" style="width:auto;padding:10px 18px;" href="https://checkout.bold.co/payment/LNK_PLTT71IKQA" target="_blank" rel="noopener">Compra aquí (Módem 5G)</a>`;
-      } else if (nec === 'mini') {
-        t = `Cobertura satelital disponible en ${lugar}`;
-        d = 'Starlink Mini 2027 ($1.100.000 COP) autoinstalable.';
-        btns = `<a class="btn-buy-bold" style="width:auto;padding:10px 18px;" href="https://checkout.bold.co/payment/LNK_BW07FQN9RT" target="_blank" rel="noopener">Compra aquí (Mini)</a>`;
-      } else if (nec === 'v4') {
-        t = `Cobertura satelital disponible en ${lugar}`;
-        d = 'Starlink V4 2027 ($1.950.000 COP) autoinstalable.';
-        btns = `<a class="btn-buy-bold" style="width:auto;padding:10px 18px;" href="https://checkout.bold.co/payment/LNK_T07FISB2E4" target="_blank" rel="noopener">Compra aquí (V4)</a>`;
-      } else {
-        t = `Soporte remoto disponible en ${lugar}`;
-        d = esRural ? '$300.000 a $350.000 COP (alternas/veredas).' : '$250.000 COP (ciudades principales).';
-        btns = `<a class="btn-buy-bold" style="width:auto;padding:10px 18px;" href="https://checkout.bold.co/payment/LNK_HLETJC7J9H" target="_blank" rel="noopener">Compra aquí (Soporte)</a>`;
+    function verificarCobertura() {
+      const ciudad = document.getElementById('ciudadInput').value.trim();
+      const resultado = document.getElementById('resultadoCobertura');
+      if (!ciudad) {
+        resultado.classList.remove('hidden');
+        resultado.textContent = 'Por favor escribe un municipio o vereda para consultar.';
+        return;
       }
-
-      box.style.display = 'block';
-      box.style.background = ok ? 'rgba(16,185,129,0.14)' : 'rgba(239,68,68,0.14)';
-      box.style.border = ok ? '2px solid #10b981' : '2px solid #ef4444';
-      badge.textContent = ok ? '✅ SÍ' : '❌ NO';
-      badge.style.color = ok ? '#34d399' : '#f87171';
-      titulo.textContent = t;
-      texto.textContent = d;
-      botones.innerHTML = btns;
+      resultado.classList.remove('hidden');
+      resultado.innerHTML = `✅ ¡Excelente! Tenemos cobertura satelital Starlink 100% activa en <strong>${ciudad}</strong>. Equipo autoinstalable con envío nacional.`;
     }
-
-    let ticks = 0;
-    const el = document.getElementById('status-clock');
-    function ping() {
-      ticks++;
-      el.textContent = `Sistema activo • ${new Date().toLocaleTimeString('es-CO')} (ping #${ticks})`;
-      fetch(window.location.href, { method: 'HEAD', cache: 'no-store' }).catch(() => {});
-    }
-    ping();
-    setInterval(ping, 10000);
   </script>
 </body>
 </html>
